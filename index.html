@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="데이터과학과 인공지능 기말고사 5지선다 문제은행">
+<title>데이터과학과 인공지능 · 기말고사 문제은행</title>
+<style>
+:root{color-scheme:light;--ink:#182044;--muted:#555d7b;--surface:#fff;--bg:#f2f3fa;--line:#dde0ed;--violet:#4933bc;--soft:#eeebfd;--green:#176447;--green-bg:#e9f7ee;--red:#9b2d40;--red-bg:#fcecf0;--yellow:#eafa75;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.55}
+button,select{font:inherit;color:inherit} button{cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #7259e3;outline-offset:3px}
+button:disabled{cursor:default;opacity:.53}
+.wrap{max-width:1240px;margin:auto;padding-inline:32px}
+.mast{background:#1f1946;color:white;border-bottom:4px solid var(--yellow);padding-block:28px 32px}
+.mast-inner{display:flex;align-items:end;justify-content:space-between;gap:22px}
+.course{display:flex;align-items:center;gap:9px;font-size:.91rem;color:#d9d6f1;margin:0 0 4px;font-weight:650}
+.mark{display:inline-grid;place-items:center;background:var(--yellow);color:#221952;border-radius:7px;width:27px;height:25px;font-weight:950;font-size:1rem}
+h1{font-size:clamp(1.8rem,4vw,2.85rem);line-height:1.14;margin:8px 0 0;letter-spacing:-.055em;font-weight:860}
+.scope-button{background:transparent;border:1px solid #8277aa;border-radius:9px;padding:8px 13px;white-space:nowrap;color:white;font-size:.875rem}
+.scope-button:hover{background:#362b64}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:24px;padding-block:26px 44px}
+.side{display:grid;gap:16px;min-width:0}
+.panel,.card,.map{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.panel{padding:16px}
+.panel h2,.map summary{font-size:.95rem;margin:0 0 11px;font-weight:830}
+.control{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:7px 12px;font-weight:680;font-size:.875rem;min-height:38px}
+.control:not(:disabled):hover{border-color:#8e7ce8;background:var(--soft)}
+.control[aria-pressed="true"]{background:var(--soft);border-color:#b7aaf7;color:var(--violet)}
+.topics{display:grid;gap:3px}
+.topic{background:white;border:1px solid transparent;border-radius:9px;padding:7px 9px;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;min-height:39px;font-size:.88rem;font-weight:650}
+.topic small{font-size:.78rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.topic:hover{background:#f5f3ff}
+.topic[aria-pressed="true"]{background:var(--soft);color:var(--violet);border-color:#d9d0ff}
+.topic[aria-pressed="true"] small{color:var(--violet)}
+.week{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.76rem;display:inline-block;min-width:2.15em;margin-right:2px}
+.progress-label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.84rem}
+.progress-label strong{font-size:1.25rem;letter-spacing:-.04em}
+.track{height:7px;background:#e9e9f5;border-radius:9px;margin:8px 0 14px;overflow:hidden}
+.fill{display:block;height:100%;background:var(--violet);width:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;margin:0}
+.stats div{display:grid;gap:1px;background:#f6f6fb;padding:5px 0;border-radius:7px}
+.stats dt{font-size:.73rem;color:var(--muted)}
+.stats dd{font-weight:800;margin:0;font-variant-numeric:tabular-nums}
+.main{min-width:0;display:grid;gap:14px}
+.toolbar{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:9px}
+.modes,.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tabs{background:#e5e4f1;border-radius:10px;padding:3px;display:flex;gap:3px}
+.tabs .control{border:0;background:transparent;padding:5px 11px;min-height:34px}
+.tabs .control[aria-pressed="true"]{background:white;color:var(--violet);box-shadow:0 1px 2px #20214225}
+.select{background:white;min-height:38px;border:1px solid var(--line);border-radius:9px;padding:6px 32px 6px 10px;font-size:.875rem;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#545b7c 50%),linear-gradient(135deg,#545b7c 50%,transparent 50%);background-position:calc(100% - 15px) 16px,calc(100% - 10px) 16px;background-size:5px 5px;background-repeat:no-repeat}
+.mobile-topics{display:none}
+.card{padding:clamp(18px,3.6vw,36px);border-top:4px solid var(--violet);box-shadow:0 7px 25px #29235709}
+.question-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.86rem}
+.position{color:var(--violet);font-weight:860;font-variant-numeric:tabular-nums}
+.meta-chip{border:1px solid #e4dff5;border-radius:6px;padding:2px 7px;background:#f8f6ff;color:#493e72}
+.question{font-size:clamp(1.12rem,2.45vw,1.48rem);line-height:1.58;margin:14px 0 18px;letter-spacing:-.026em;overflow-wrap:anywhere}
+.data-wrap{overflow-x:auto;margin-bottom:18px}
+.data{border-collapse:collapse;width:min(100%,420px);text-align:center;font-size:.92rem;font-variant-numeric:tabular-nums}
+.data th,.data td{padding:6px 11px;border:1px solid var(--line)}
+.data thead,.data tbody th{background:#f0eef9}
+.choices{display:grid;gap:9px}
+.option{min-width:0;text-align:left;display:grid;grid-template-columns:33px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;background:white;min-height:48px;font-size:.96rem;overflow-wrap:anywhere}
+.optionb{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#f0f0f8;color:#4a5274;font-weight:760;font-size:.86rem}
+.option:hover:not(:disabled){border-color:#a597e7;background:#f7f4ff}
+.option[aria-pressed="true"]{border-color:var(--violet);background:var(--soft)}
+.option[aria-pressed="true"] .optionb{background:var(--violet);color:white}
+.option:disabled{opacity:1}
+.option.correct{border-color:#98d2b3;background:var(--green-bg);color:var(--green)}
+.option.wrong{border-color:#e6a8b5;background:var(--red-bg);color:var(--red)}
+.option.correct .optionb{background:var(--green);color:white}
+.option.wrong .optionb{background:var(--red);color:white}
+.flag{font-size:.79rem;font-weight:760}
+.feedback{margin-top:15px;padding:12px 14px;background:#f5f4fb;border-radius:10px;border-left:3px solid var(--violet);font-size:.95rem}
+.feedback.pass{border-color:var(--green)}
+.feedback.fail{border-color:var(--red)}
+.feedback p{margin:4px 0}
+.feedback small{color:var(--muted);font-size:.82rem}
+.actions{margin-top:19px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.actions>div{display:flex;gap:7px}
+.primary{background:var(--violet);color:white;border:1px solid var(--violet);min-width:100px}
+.primary:not(:disabled):hover{background:#38229c;color:white}
+.map{padding:12px 16px}
+.map summary{cursor:pointer;margin:0;padding:3px 0}
+.map-content{margin-top:8px}
+.number-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px;max-height:220px;overflow:auto;padding:4px}
+.number{padding:4px 2px;border-radius:6px;border:1px solid var(--line);background:white;font-size:.82rem;min-height:33px;font-variant-numeric:tabular-nums}
+.number[aria-current="step"]{outline:2px solid var(--violet);outline-offset:0;font-weight:850}
+.number.correct{background:var(--green-bg);color:var(--green)}
+.number.wrong{background:var(--red-bg);color:var(--red)}
+.empty{margin:0;font-size:1.1rem;font-weight:750}
+.empty-hint{color:var(--muted);margin:.5em 0 1em}
+dialog{color:var(--ink);width:min(620px,calc(100% - 28px));max-height:85vh;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+dialog::backdrop{background:#201947a1}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dialog-head h2{margin:0;font-size:1.2rem}
+.scope-table{width:100%;border-collapse:collapse;text-align:left;font-size:.88rem}
+.scope-table th,.scope-table td{border-bottom:1px solid var(--line);padding:5px 6px}
+.scope-table tbody th{white-space:nowrap}
+.scope-details{font-size:.87rem;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:850px){.layout{grid-template-columns:215px minmax(0,1fr);gap:14px}.wrap{padding-inline:18px}.option{font-size:.92rem}}
+@media(max-width:680px){.mast{padding-block:19px 21px}.mast-inner{align-items:start;gap:8px}.scope-button{padding:6px 8px;font-size:.8rem}.course{font-size:.8rem}.wrap{padding-inline:12px}.layout{display:flex;flex-direction:column;gap:12px;padding-block:13px 26px}.side,.main{width:100%}.desktop-topics{display:none}.mobile-topics{display:block;max-width:100%}.panel{padding:9px 12px}.progress-panel{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:center}.progress-panel h2{display:none}.progress-label{grid-column:1}.track{grid-column:1;margin:0}.stats{grid-column:2;grid-row:1 / span 2}.question{margin-block:12px 14px}.toolbar{row-gap:8px}.actions .control{padding-inline:8px}.flag{font-size:.7rem}.option{grid-template-columns:27px minmax(0,1fr) auto;gap:7px;padding-inline:8px}.optionb{width:25px;height:27px}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .2s ease}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <div>
+      <p class="course"><span class="mark" aria-hidden="true">∑</span> 데이터과학과 인공지능</p>
+      <h1>기말고사 문제은행</h1>
+    </div>
+    <button class="scope-button" id="scope-button" type="button">시험 범위</button>
+  </div>
+</header>
+<main class="wrap layout">
+  <aside class="side" aria-label="단원 및 학습 기록">
+    <section class="panel desktop-topics">
+      <h2>단원 선택</h2>
+      <nav class="topics" id="topics" aria-label="단원"></nav>
+    </section>
+    <section class="panel progress-panel" aria-label="전체 학습 기록">
+      <h2>전체 학습 기록</h2>
+      <div class="progress-label"><span>푼 문제</span><strong id="progress-count"></strong></div>
+      <div class="track" role="progressbar" aria-label="푼 문제 수" aria-valuemin="0"><span class="fill" id="progress-fill"></span></div>
+      <dl class="stats">
+        <div><dt>정답</dt><dd id="stat-correct"></dd></div>
+        <div><dt>오답</dt><dd id="stat-wrong"></dd></div>
+        <div><dt>정답률</dt><dd id="stat-rate"></dd></div>
+      </dl>
+    </section>
+  </aside>
+  <div class="main">
+    <div class="toolbar" aria-label="문제 필터">
+      <div class="modes">
+        <label class="mobile-topics"><span class="sr-only">단원 선택</span><select class="select" id="mobile-week"></select></label>
+        <div class="tabs" aria-label="문제 목록 유형">
+          <button class="control" id="all-mode" aria-pressed="true">문제 풀기</button>
+          <button class="control" id="wrong-mode" aria-pressed="false">오답 복습</button>
+        </div>
+      </div>
+      <div class="tools">
+        <label><span class="sr-only">문제 유형</span><select class="select" id="kind"><option value="all">전체 유형</option><option>개념</option><option>계산</option></select></label>
+        <button class="control" id="shuffle" title="선택한 문제와 보기 순서를 섞습니다">순서 섞기</button>
+      </div>
+    </div>
+    <article class="card" id="card" aria-labelledby="question-title"></article>
+    <details class="map" id="map">
+      <summary id="map-title">문제 번호로 이동</summary>
+      <div class="map-content">
+        <div class="number-grid" id="number-grid"></div>
+      </div>
+    </details>
+    <p class="sr-only" id="announcement" role="status"></p>
+  </div>
+</main>
+<dialog id="scope">
+  <div class="dialog-head"><h2>기말고사 범위</h2><form method="dialog"><button class="control">닫기</button></form></div>
+  <p class="scope-details">첨부된 범위표의 주차와 강의 슬라이드 번호를 기준으로 문제를 구성했습니다.</p>
+  <table class="scope-table">
+    <thead><tr><th scope="col">주차</th><th scope="col">단원</th><th scope="col">제외 범위</th></tr></thead>
+    <tbody id="scope-rows"></tbody>
+  </table>
+  <p class="scope-details">1주차는 오리엔테이션 자료 중 AI와 머신러닝 개념을 출제했습니다. 예제의 단답형 계산 유형은 5지선다형으로 바꾸었습니다.</p>
+</dialog>
+<script id="question-bank" type="application/json">[{"week":1,"page":"24","kind":"개념","prompt":"AI, 머신러닝(ML), 딥러닝(DL)을 포함 관계로 그릴 때 가장 적절한 것은?","choices":["DL ⊆ ML ⊆ AI","AI ⊆ DL ⊆ ML","ML ⊆ AI ⊆ DL","ML ⊆ DL ⊆ AI","AI ⊆ ML ⊆ DL"],"explanation":"딥러닝은 머신러닝의 한 종류이며, 머신러닝은 인공지능의 한 분야이다.","table":null,"id":1},{"week":1,"page":"36–38","kind":"계산","prompt":"학습된 선형 회귀 모델 ŷ = ax + b의 계수는 a = 4, b = 3이다. 입력 x = 5에 대한 예측값 ŷ는?","choices":["23","20","17","27","19"],"explanation":"모델에 x = 5를 대입하면 ŷ = (4) × (5) + (3) = 23이다.","table":null,"id":2},{"week":1,"page":"25–35","kind":"개념","prompt":"다음 중 데이터로부터 예측 규칙을 학습한 사례는?","choices":["과거 배송 기록으로 새 주문의 도착 시간을 예측한다.","두 지점 사이의 직선 거리를 거리 공식으로 계산한다.","목록을 상품명 가나다순으로 정렬한다.","정해진 배송비 표에서 배송비를 읽어 온다.","결제액이 5만 원 이상이면 사은품을 지급한다."],"explanation":"배송 기록에서 입력 특성과 도착 시간의 관계를 추정하므로 머신러닝의 사례이다.","table":null,"id":3},{"week":1,"page":"36–38","kind":"계산","prompt":"학습된 선형 회귀 모델 ŷ = ax + b의 계수는 a = -3, b = 14이다. 입력 x = 2에 대한 예측값 ŷ는?","choices":["8","-6","-20","5","25"],"explanation":"모델에 x = 2를 대입하면 ŷ = (-3) × (2) + (14) = 8이다.","table":null,"id":4},{"week":1,"page":"35–38","kind":"개념","prompt":"중고차의 주행 거리 x로 가격 y를 예측하는 모델 y = ax + b를 정했다. 학습 데이터로 결정하는 값은?","choices":["a와 b","x와 y","x와 a","각 중고차의 실제 주행 거리","새 입력의 실제 가격"],"explanation":"a와 b는 모델 파라미터다. x는 입력이고 y는 모델의 출력이다.","table":null,"id":5},{"week":1,"page":"36–38","kind":"계산","prompt":"학습된 선형 회귀 모델 ŷ = ax + b의 계수는 a = 3, b = 8이다. 입력 x = -2에 대한 예측값 ŷ는?","choices":["2","-6","-14","5","-13"],"explanation":"모델에 x = -2를 대입하면 ŷ = (3) × (-2) + (8) = 2이다.","table":null,"id":6},{"week":1,"page":"37–38","kind":"개념","prompt":"학습을 마친 모델에 새로운 주택의 면적을 넣어 가격을 출력했다. 이 단계는?","choices":["Inference","가중치 초기화","파라미터 학습","레이블 작성","모델 구조 선택"],"explanation":"Inference는 학습된 파라미터를 사용해 새 입력에 대한 출력을 계산하는 단계이다.","table":null,"id":7},{"week":1,"page":"36–38","kind":"계산","prompt":"학습된 선형 회귀 모델 ŷ = ax + b의 계수는 a = 6, b = -7이다. 입력 x = 4에 대한 예측값 ŷ는?","choices":["17","24","31","23","-22"],"explanation":"모델에 x = 4를 대입하면 ŷ = (6) × (4) + (-7) = 17이다.","table":null,"id":8},{"week":1,"page":"37–38","kind":"개념","prompt":"학습 중 현재 예측과 실제값을 비교한 직후, 오차를 줄이기 위해 하는 일은?","choices":["모델 계수를 업데이트한다.","입력 데이터의 실제값을 예측값으로 바꾼다.","예측값을 고정하고 계수를 폐기한다.","정답 레이블을 무작위로 다시 지정한다.","학습을 시작할 때의 계수로 매번 되돌린다."],"explanation":"학습은 현재 예측 오차를 이용해 모델 계수를 조정하는 과정을 반복한다.","table":null,"id":9},{"week":1,"page":"40","kind":"개념","prompt":"사진 한 장을 주고 고양이·개·토끼 중 하나를 출력하게 했다. 어떤 과제인가?","choices":["이미지 분류","이미지 생성","연속값 회귀","텍스트 요약","텍스트 분류"],"explanation":"입력이 이미지이고 출력이 미리 정해진 클래스 중 하나이므로 이미지 분류이다.","table":null,"id":10},{"week":2,"page":"24–30","kind":"개념","prompt":"열벡터 x ∈ ℝ⁵를 y ∈ ℝ³으로 보내는 Fully Connected Layer가 y = Wx + b를 계산한다. W와 b의 크기는?","choices":["W는 3×5, b는 길이 3","W는 5×3, b는 길이 5","W는 3×5, b는 길이 5","W는 5×3, b는 길이 3","W는 3×3, b는 길이 3"],"explanation":"출력 뉴런 하나당 입력 5개에 대응하는 행 하나와 Bias 하나를 둔다.","table":null,"id":11},{"week":2,"page":"35–40","kind":"계산","prompt":"한 뉴런의 입력이 (2, 3), 가중치가 (4, -1), Bias가 2이다. 활성화 적용 전 출력 z는?","choices":["7","5","3","13","12"],"explanation":"z = (4) × (2) + (-1) × (3) + (2) = 7이다.","table":null,"id":12},{"week":2,"page":"35–40","kind":"개념","prompt":"입력 벡터가 모두 0인 Fully Connected Layer에서 활성화 적용 전 출력 z = Wx + b는 무엇인가?","choices":["b","W","x","항상 0 벡터","W의 각 행을 더한 벡터"],"explanation":"Wx는 0 벡터이므로 출력에 Bias 벡터 b만 남는다.","table":null,"id":13},{"week":2,"page":"35–40","kind":"계산","prompt":"한 뉴런의 입력이 (4, -3), 가중치가 (-2, 3), Bias가 5이다. 활성화 적용 전 출력 z는?","choices":["-12","-17","-22","6","23"],"explanation":"z = (-2) × (4) + (3) × (-3) + (5) = -12이다.","table":null,"id":14},{"week":2,"page":"31","kind":"개념","prompt":"다음 중 Feedforward Network의 데이터 흐름을 설명한 것은?","choices":["연결을 따라 흐를 때 순환이 없다.","모든 출력이 다음 입력으로 되돌아온다.","모든 층에서 가중치 행렬을 공유한다.","입력과 출력의 차원이 항상 같다.","Hidden Layer를 하나만 사용할 수 있다."],"explanation":"Feedforward Network에서 계산은 순환 없이 입력 쪽에서 출력 쪽으로 진행된다.","table":null,"id":15},{"week":2,"page":"41–42","kind":"계산","prompt":"활성화 함수 ReLU(x) = max(0, x)를 벡터 z = (4, -6, -1, 2)에 성분별로 적용하면?","choices":["(4, 0, 0, 2)","(4, -6, -1, 2)","(4, 6, 1, 2)","(0, -6, -1, 0)","(1, 0, 0, 1)"],"explanation":"음수는 0으로 바뀌고 0과 양수는 그대로 남으므로 결과는 (4, 0, 0, 2)이다.","table":null,"id":16},{"week":2,"page":"39–42","kind":"개념","prompt":"모든 활성화 함수를 항등함수로 바꾼 MLP에서 각 층이 Wx + b를 계산한다. 전체 모델의 형태는?","choices":["하나의 아핀 함수 Wx + b","은닉층 수만큼 차수가 올라가는 다항함수","입력마다 무작위로 달라지는 함수","항상 0을 출력하는 함수","반드시 비선형인 함수"],"explanation":"아핀 함수들을 합성하면 하나의 아핀 함수가 된다. 활성화에서 비선형성이 사라졌기 때문이다.","table":null,"id":17},{"week":2,"page":"41–42","kind":"계산","prompt":"활성화 함수 ReLU(x) = max(0, x)를 벡터 z = (-3, 0, 4, -7)에 성분별로 적용하면?","choices":["(0, 0, 4, 0)","(-3, 0, 4, -7)","(3, 0, 4, 7)","(-3, 0, 0, -7)","(0, 0, 1, 0)"],"explanation":"음수는 0으로 바뀌고 0과 양수는 그대로 남으므로 결과는 (0, 0, 4, 0)이다.","table":null,"id":18},{"week":2,"page":"39–41","kind":"개념","prompt":"뉴런의 입력은 각각 그대로 두고 z = wᵀx + b의 그래프를 위로 2만큼 이동시키고 싶다. 어떤 조정이 적절한가?","choices":["b에 2를 더한다.","b에서 2를 뺀다.","모든 w 성분에 2를 더한다.","모든 w 성분을 2배로 바꾼다.","b에 2를 곱한다."],"explanation":"Bias를 2만큼 증가시키면 모든 입력에서 활성화 전 출력이 2만큼 증가한다.","table":null,"id":19},{"week":2,"page":"35–40","kind":"계산","prompt":"한 뉴런의 입력이 (-2, 5), 가중치가 (3, 2), Bias가 1이다. 활성화 적용 전 출력 z는?","choices":["5","4","3","-15","12"],"explanation":"z = (3) × (-2) + (2) × (5) + (1) = 5이다.","table":null,"id":20},{"week":2,"page":"47–52","kind":"개념","prompt":"밝기·습도·온도를 입력해 6종의 식물 중 하나를 구분한다. 클래스마다 출력 점수 하나를 두는 MLP의 입출력 차원은?","choices":["입력 3, 출력 6","입력 6, 출력 3","입력 3, 출력 1","입력 1, 출력 6","입력 9, 출력 6"],"explanation":"입력 특징이 3개이고, 클래스마다 점수 하나를 두므로 출력은 6개이다.","table":null,"id":21},{"week":2,"page":"41–42","kind":"계산","prompt":"활성화 함수 ReLU(x) = max(0, x)를 벡터 z = (-1, -2, 5, 7)에 성분별로 적용하면?","choices":["(0, 0, 5, 7)","(-1, -2, 5, 7)","(1, 2, 5, 7)","(-1, -2, 0, 0)","(0, 0, 1, 1)"],"explanation":"음수는 0으로 바뀌고 0과 양수는 그대로 남으므로 결과는 (0, 0, 5, 7)이다.","table":null,"id":22},{"week":2,"page":"49–50","kind":"개념","prompt":"강수량과 평균 기온으로 내일의 최고·최저·평균 습도를 각각 예측한다. 어떤 모델 출력이 적절한가?","choices":["실수 3개를 갖는 벡터","클래스 레이블 1개","확률값 2개를 갖는 벡터","실수 1개","입력 특징 2개를 그대로 복사한 벡터"],"explanation":"예측 대상인 습도 값이 세 개이므로 다차원 회귀의 출력은 실수 3개이다.","table":null,"id":23},{"week":2,"page":"35–40","kind":"계산","prompt":"한 뉴런의 입력이 (3, 4), 가중치가 (2, -3), Bias가 -2이다. 활성화 적용 전 출력 z는?","choices":["-8","-6","-4","16","-3"],"explanation":"z = (2) × (3) + (-3) × (4) + (-2) = -8이다.","table":null,"id":24},{"week":2,"page":"41–42","kind":"계산","prompt":"활성화 함수 ReLU(x) = max(0, x)를 벡터 z = (-5, 3, 0, -2)에 성분별로 적용하면?","choices":["(0, 3, 0, 0)","(-5, 3, 0, -2)","(5, 3, 0, 2)","(-5, 0, 0, -2)","(0, 1, 0, 0)"],"explanation":"음수는 0으로 바뀌고 0과 양수는 그대로 남으므로 결과는 (0, 3, 0, 0)이다.","table":null,"id":25},{"week":3,"page":"13–19","kind":"개념","prompt":"손실을 이용해 MLP를 학습할 때 한 번의 순서를 올바르게 나열한 것은?","choices":["예측 계산 → 실제 정답과 비교 → 가중치 조정","가중치 조정 → 실제 정답과 비교 → 예측 계산","실제 정답을 변경 → 가중치 조정 → 예측 계산","가중치 삭제 → 예측 계산 → 실제 정답과 비교","예측 계산 → 가중치 삭제 → 실제 정답과 비교"],"explanation":"현재 파라미터로 순전파하여 예측을 계산하고, 그 예측의 손실을 바탕으로 파라미터를 조정한다.","table":null,"id":26},{"week":3,"page":"22–24","kind":"계산","prompt":"다음 회귀 모델의 예측 결과에 대한 Mean Squared Error(MSE)는?","choices":["9/2","18","2","0","6"],"explanation":"제곱오차는 1, 4, 9, 4이다. 이를 합한 18을 샘플 수 4으로 나누면 9/2이다.","table":[["샘플","실제값","예측값"],[1,1,0],[2,4,6],[3,8,5],[4,11,13]],"id":27},{"week":3,"page":"22–24","kind":"개념","prompt":"어떤 회귀 모델의 모든 예측 오차가 두 배가 되었다. MSE는 기존의 몇 배인가? 기존 MSE는 0보다 크다.","choices":["4배","2배","8배","1배","0.5배"],"explanation":"오차를 두 배로 하면 각 제곱오차가 네 배가 된다. 예측 개수가 같으므로 평균도 네 배이다.","table":null,"id":28},{"week":3,"page":"3–9, 13","kind":"계산","prompt":"뉴런 수가 2 → 4 → 3 → 1인 MLP에서 인접 층은 Fully Connected이고, 입력층 이후 모든 뉴런에 Bias가 하나씩 있다. 학습 가능한 전체 파라미터 수는?","choices":["31개","23개","25개","33개","39개"],"explanation":"가중치는 2×4 + 4×3 + 3×1 = 23개이고, Bias는 8개이다. 합계는 31개이다.","table":null,"id":29},{"week":3,"page":"25–28","kind":"개념","prompt":"두 분류 모델이 정답 클래스에 같은 확률을 부여했다. 다른 클래스의 확률 배분은 다르다. 이 샘플의 정답은 One-hot일 때 Cross-Entropy는?","choices":["두 모델에서 같다.","틀린 클래스 확률의 최댓값이 더 큰 모델이 작다.","틀린 클래스 확률의 최솟값이 더 작은 모델이 작다.","모든 클래스의 확률이 같아야 비교할 수 있다.","항상 두 모델 모두 손실이 0이다."],"explanation":"One-hot 정답일 때 손실은 −ln(정답 클래스 확률)이므로 정답 클래스 확률이 같으면 손실도 같다.","table":null,"id":30},{"week":3,"page":"44–47","kind":"계산","prompt":"u = 3w, L = u²인 계산 그래프에서 w = 2일 때 dL/dw는?","choices":["36","12","6","18","72"],"explanation":"u = 6에서 dL/du = 12이고 du/dw = 3이다. Chain Rule로 두 값을 곱하면 36이다.","table":null,"id":31},{"week":3,"page":"25–28","kind":"개념","prompt":"정답 클래스가 1번인 단일 샘플에서 Cross-Entropy가 가장 작은 확률 벡터는?","choices":["(0.52, 0.31, 0.17)","(0.49, 0.01, 0.50)","(0.24, 0.50, 0.26)","(0.45, 0.50, 0.05)","(0.51, 0.01, 0.48)"],"explanation":"정답인 첫 번째 성분이 가장 클 때 −ln(p₁)이 가장 작다. 보기에서는 0.52가 가장 크다.","table":null,"id":32},{"week":3,"page":"22–24","kind":"계산","prompt":"다음 회귀 모델의 예측 결과에 대한 Mean Squared Error(MSE)는?","choices":["15/4","15","7/4","49/16","5"],"explanation":"제곱오차는 4, 1, 9, 1이다. 이를 합한 15을 샘플 수 4으로 나누면 15/4이다.","table":[["샘플","실제값","예측값"],[1,2,0],[2,6,5],[3,10,7],[4,13,12]],"id":33},{"week":3,"page":"37–42","kind":"개념","prompt":"어떤 점의 Gradient가 (3, −4)이다. 그 점에서 함수값이 가장 빠르게 감소하는 방향과 평행한 벡터는?","choices":["(−3, 4)","(3, −4)","(4, 3)","(3, 4)","(−3, −4)"],"explanation":"가장 가파른 감소 방향은 Gradient의 반대 방향인 (−3, 4)이다.","table":null,"id":34},{"week":3,"page":"3–9, 13","kind":"계산","prompt":"뉴런 수가 6 → 4인 MLP에서 인접 층은 Fully Connected이고, 입력층 이후 모든 뉴런에 Bias가 하나씩 있다. 학습 가능한 전체 파라미터 수는?","choices":["28개","24개","30개","34개","32개"],"explanation":"가중치는 6×4 = 24개이고, Bias는 4개이다. 합계는 28개이다.","table":null,"id":35},{"week":3,"page":"44–48","kind":"개념","prompt":"Backpropagation이 가중치 업데이트에 필요한 어떤 정보를 제공하는가?","choices":["각 파라미터에 대한 손실의 편미분","클래스별 학습 데이터 개수","입력 뉴런의 최적 개수","테스트 세트의 정답 레이블","최적 파라미터의 정확한 값"],"explanation":"Backpropagation은 합성함수의 연쇄법칙을 이용해 각 파라미터가 손실에 미치는 변화율을 계산한다.","table":null,"id":36},{"week":3,"page":"33–42","kind":"계산","prompt":"손실함수 L(w₁,w₂) = 1w₁² + 4w₂², 현재 파라미터 (-1, 2), Learning Rate 0.1이다. Gradient Descent 한 번 후 파라미터는?","choices":["(-0.8, 0.4)","(-1.2, 3.6)","(-2.6, 2.2)","(-0.8, 2)","(-2, 16)"],"explanation":"∇L = (2w₁, 8w₂)이므로 현재 Gradient는 (-2, 16)이다. 현재 파라미터에서 0.1 × Gradient를 빼면 (-0.8, 0.4)이다.","table":null,"id":37},{"week":3,"page":"22–24","kind":"계산","prompt":"다음 회귀 모델의 예측 결과에 대한 Mean Squared Error(MSE)는?","choices":["3","9","5/3","1","9/2"],"explanation":"제곱오차는 4, 1, 4이다. 이를 합한 9을 샘플 수 3으로 나누면 3이다.","table":[["샘플","실제값","예측값"],[1,4,2],[2,6,7],[3,9,7]],"id":38},{"week":3,"page":"33–42","kind":"계산","prompt":"손실함수 L(w₁,w₂) = 3w₁² + 1w₂², 현재 파라미터 (-2, 4), Learning Rate 0.05이다. Gradient Descent 한 번 후 파라미터는?","choices":["(-1.4, 3.6)","(-2.6, 4.4)","(-2.4, 4.6)","(-1.4, 4)","(-12, 8)"],"explanation":"∇L = (6w₁, 2w₂)이므로 현재 Gradient는 (-12, 8)이다. 현재 파라미터에서 0.05 × Gradient를 빼면 (-1.4, 3.6)이다.","table":null,"id":39},{"week":3,"page":"3–9, 13","kind":"계산","prompt":"뉴런 수가 8 → 3인 MLP에서 인접 층은 Fully Connected이고, 입력층 이후 모든 뉴런에 Bias가 하나씩 있다. 학습 가능한 전체 파라미터 수는?","choices":["27개","24개","32개","35개","30개"],"explanation":"가중치는 8×3 = 24개이고, Bias는 3개이다. 합계는 27개이다.","table":null,"id":40},{"week":3,"page":"33–42","kind":"계산","prompt":"손실함수 L(w₁,w₂) = 2w₁² + 3w₂², 현재 파라미터 (2, -1), Learning Rate 0.1이다. Gradient Descent 한 번 후 파라미터는?","choices":["(1.2, -0.4)","(2.8, -1.6)","(2.6, -1.8)","(1.2, -1)","(8, -6)"],"explanation":"∇L = (4w₁, 6w₂)이므로 현재 Gradient는 (8, -6)이다. 현재 파라미터에서 0.1 × Gradient를 빼면 (1.2, -0.4)이다.","table":null,"id":41},{"week":3,"page":"22–24","kind":"계산","prompt":"다음 회귀 모델의 예측 결과에 대한 Mean Squared Error(MSE)는?","choices":["17/4","17","7/4","49/16","17/3"],"explanation":"제곱오차는 9, 4, 0, 4이다. 이를 합한 17을 샘플 수 4으로 나누면 17/4이다.","table":[["샘플","실제값","예측값"],[1,4,1],[2,7,5],[3,10,10],[4,15,13]],"id":42},{"week":3,"page":"3–9, 13","kind":"계산","prompt":"뉴런 수가 4 → 6 → 5 → 2인 MLP에서 인접 층은 Fully Connected이고, 입력층 이후 모든 뉴런에 Bias가 하나씩 있다. 학습 가능한 전체 파라미터 수는?","choices":["77개","64개","68개","81개","90개"],"explanation":"가중치는 4×6 + 6×5 + 5×2 = 64개이고, Bias는 13개이다. 합계는 77개이다.","table":null,"id":43},{"week":3,"page":"22–24","kind":"계산","prompt":"다음 회귀 모델의 예측 결과에 대한 Mean Squared Error(MSE)는?","choices":["14/3","14","2","4/9","7"],"explanation":"제곱오차는 4, 1, 9이다. 이를 합한 14을 샘플 수 3으로 나누면 14/3이다.","table":[["샘플","실제값","예측값"],[1,1,3],[2,5,4],[3,8,5]],"id":44},{"week":3,"page":"33–42","kind":"계산","prompt":"손실함수 L(w₁,w₂) = 3w₁² + 2w₂², 현재 파라미터 (1, 3), Learning Rate 0.05이다. Gradient Descent 한 번 후 파라미터는?","choices":["(0.7, 2.4)","(1.3, 3.6)","(0.4, 2.7)","(0.7, 3)","(6, 12)"],"explanation":"∇L = (6w₁, 4w₂)이므로 현재 Gradient는 (6, 12)이다. 현재 파라미터에서 0.05 × Gradient를 빼면 (0.7, 2.4)이다.","table":null,"id":45},{"week":3,"page":"33–42","kind":"계산","prompt":"손실함수 L(w₁,w₂) = 2w₁² + 5w₂², 현재 파라미터 (-3, 2), Learning Rate 0.05이다. Gradient Descent 한 번 후 파라미터는?","choices":["(-2.4, 1)","(-3.6, 3)","(-4, 2.6)","(-2.4, 2)","(-12, 20)"],"explanation":"∇L = (4w₁, 10w₂)이므로 현재 Gradient는 (-12, 20)이다. 현재 파라미터에서 0.05 × Gradient를 빼면 (-2.4, 1)이다.","table":null,"id":46},{"week":3,"page":"3–9, 13","kind":"계산","prompt":"뉴런 수가 3 → 5 → 2인 MLP에서 인접 층은 Fully Connected이고, 입력층 이후 모든 뉴런에 Bias가 하나씩 있다. 학습 가능한 전체 파라미터 수는?","choices":["32개","25개","28개","35개","39개"],"explanation":"가중치는 3×5 + 5×2 = 25개이고, Bias는 7개이다. 합계는 32개이다.","table":null,"id":47},{"week":3,"page":"3–9, 13","kind":"계산","prompt":"뉴런 수가 5 → 4 → 3인 MLP에서 인접 층은 Fully Connected이고, 입력층 이후 모든 뉴런에 Bias가 하나씩 있다. 학습 가능한 전체 파라미터 수는?","choices":["39개","32개","37개","44개","46개"],"explanation":"가중치는 5×4 + 4×3 = 32개이고, Bias는 7개이다. 합계는 39개이다.","table":null,"id":48},{"week":3,"page":"33–42","kind":"계산","prompt":"손실함수 L(w₁,w₂) = 4w₁² + 2w₂², 현재 파라미터 (2, -3), Learning Rate 0.1이다. Gradient Descent 한 번 후 파라미터는?","choices":["(0.4, -1.8)","(3.6, -4.2)","(3.2, -4.6)","(0.4, -3)","(16, -12)"],"explanation":"∇L = (8w₁, 4w₂)이므로 현재 Gradient는 (16, -12)이다. 현재 파라미터에서 0.1 × Gradient를 빼면 (0.4, -1.8)이다.","table":null,"id":49},{"week":4,"page":"4–5","kind":"개념","prompt":"Hidden Layer 크기가 32인 모델과 64인 모델 중 하나를 고른 뒤 최종 성능을 보고하려 한다. 어떤 데이터 사용법이 적절한가?","choices":["Validation Set으로 크기를 선택하고 Test Set으로 최종 평가한다.","Test Set으로 크기를 선택하고 같은 Test Set으로 최종 평가한다.","Training Set으로 최종 성능을 평가하고 Test Set으로 재학습한다.","Validation Set으로 파라미터를 학습하고 Training Set으로 최종 평가한다.","처음부터 전체 데이터로 학습하고 전체 데이터로 최종 평가한다."],"explanation":"Validation Set은 모델과 하이퍼파라미터 선택에, Test Set은 선택이 끝난 최종 모델의 평가에 사용한다.","table":null,"id":50},{"week":4,"page":"4–7","kind":"계산","prompt":"학습 데이터 1,400개, Batch Size 35로 6 Epoch를 수행한다. 매 Epoch에 모든 데이터를 한 번씩 사용하고 Batch마다 한 번 업데이트할 때 전체 업데이트 횟수는?","choices":["240회","40회","1,400회","210회","8,400회"],"explanation":"1 Epoch의 Iteration은 1,400 ÷ 35 = 40회이다. 6 Epoch 동안 총 40 × 6 = 240회 업데이트한다.","table":null,"id":51},{"week":4,"page":"4","kind":"개념","prompt":"Training Set을 모두 정확히 한 번 사용했고 가중치 업데이트가 25번 있었다. 완료한 Epoch와 Iteration은?","choices":["1 Epoch, 25 Iterations","25 Epochs, 1 Iteration","25 Epochs, 25 Iterations","1 Epoch, 1 Iteration","0 Epoch, 25 Iterations"],"explanation":"전체 Training Set을 한 바퀴 처리했으므로 1 Epoch이고, 업데이트 25번은 25 Iterations이다.","table":null,"id":52},{"week":4,"page":"4–7","kind":"계산","prompt":"학습 데이터 864개, Batch Size 24로 5 Epoch를 수행한다. 매 Epoch에 모든 데이터를 한 번씩 사용하고 Batch마다 한 번 업데이트할 때 전체 업데이트 횟수는?","choices":["180회","36회","864회","120회","4,320회"],"explanation":"1 Epoch의 Iteration은 864 ÷ 24 = 36회이다. 5 Epoch 동안 총 36 × 5 = 180회 업데이트한다.","table":null,"id":53},{"week":4,"page":"6–7","kind":"개념","prompt":"한 번 업데이트할 때 학습 샘플 32개의 손실을 이용한다. 전체 Training Set은 1,600개이다. 업데이트 방식은?","choices":["Mini-Batch Gradient Descent","Full Batch Gradient Descent","샘플 하나를 쓰는 Stochastic Gradient Descent","개별 샘플의 예측값에 대한 Inference","Epoch마다 한 번만 업데이트하는 방식"],"explanation":"전체 Training Set의 일부인 32개를 묶어 한 번의 업데이트에 사용하므로 Mini-Batch 방식이다.","table":null,"id":54},{"week":4,"page":"4–7","kind":"계산","prompt":"학습 데이터 1,536개, Batch Size 64로 9 Epoch를 수행한다. 매 Epoch에 모든 데이터를 한 번씩 사용하고 Batch마다 한 번 업데이트할 때 전체 업데이트 횟수는?","choices":["216회","24회","1,536회","576회","13,824회"],"explanation":"1 Epoch의 Iteration은 1,536 ÷ 64 = 24회이다. 9 Epoch 동안 총 24 × 9 = 216회 업데이트한다.","table":null,"id":55},{"week":4,"page":"6–7","kind":"계산","prompt":"1,200개 데이터 각각을 Epoch당 한 번 사용한다. 한 Epoch의 업데이트 횟수를 Full Batch, 크기 40의 Mini-Batch, 샘플 하나를 쓰는 SGD 순서로 쓰면?","choices":["1, 30, 1,200","1,200, 30, 1","30, 1, 1,200","1, 40, 1,200","1, 1,200, 30"],"explanation":"한 번에 각각 1,200개, 40개, 1개를 사용하므로 횟수는 1, 30, 1,200이다.","table":null,"id":56},{"week":4,"page":"4–7","kind":"계산","prompt":"학습 데이터 1,800개, Batch Size 60로 4 Epoch를 수행한다. 매 Epoch에 모든 데이터를 한 번씩 사용하고 Batch마다 한 번 업데이트할 때 전체 업데이트 횟수는?","choices":["120회","30회","1,800회","240회","7,200회"],"explanation":"1 Epoch의 Iteration은 1,800 ÷ 60 = 30회이다. 4 Epoch 동안 총 30 × 4 = 120회 업데이트한다.","table":null,"id":57},{"week":4,"page":"4–7","kind":"계산","prompt":"학습 데이터 600개, Batch Size 50로 8 Epoch를 수행한다. 매 Epoch에 모든 데이터를 한 번씩 사용하고 Batch마다 한 번 업데이트할 때 전체 업데이트 횟수는?","choices":["96회","12회","600회","400회","4,800회"],"explanation":"1 Epoch의 Iteration은 600 ÷ 50 = 12회이다. 8 Epoch 동안 총 12 × 8 = 96회 업데이트한다.","table":null,"id":58},{"week":4,"page":"4–7","kind":"계산","prompt":"학습 데이터 2,400개, Batch Size 80로 7 Epoch를 수행한다. 매 Epoch에 모든 데이터를 한 번씩 사용하고 Batch마다 한 번 업데이트할 때 전체 업데이트 횟수는?","choices":["210회","30회","2,400회","560회","16,800회"],"explanation":"1 Epoch의 Iteration은 2,400 ÷ 80 = 30회이다. 7 Epoch 동안 총 30 × 7 = 210회 업데이트한다.","table":null,"id":59},{"week":6,"page":"5–9","kind":"개념","prompt":"이미지에서 특징 벡터를 한 번 추출해 분류기와 검출기에 각각 전달한다. 두 작업이 공유하는 구성 요소는?","choices":["Vision Encoder","분류기와 검출기의 최종 Output Layer","각 샘플의 정답 레이블","검출 결과의 클래스 점수","텍스트용 Tokenizer"],"explanation":"Vision Encoder가 이미지에서 공통으로 사용할 표현을 추출한다. 이후 각 작업의 출력은 별도의 모듈이 계산한다.","table":null,"id":60},{"week":6,"page":"27","kind":"계산","prompt":"ViT가 64×64 이미지를 겹치지 않는 16×16 패치로 나눈다. 별도의 특수 토큰을 빼고 이미지 패치 토큰은 몇 개인가?","choices":["16개","4개","8개","32개","64개"],"explanation":"한 변마다 64÷16 = 4개이므로 전체 패치 수는 4×4 = 16개이다.","table":null,"id":61},{"week":6,"page":"15–18","kind":"개념","prompt":"Convolution Layer에서 특정 위치의 출력값을 구하는 기본 연산은?","choices":["필터와 해당 입력 부분의 내적","전체 입력 픽셀의 최댓값","입력 전체를 뒤집은 후 평균","필터 값의 합만 계산","해당 위치의 클래스 정답을 조회"],"explanation":"Convolution Layer는 필터를 입력 위로 이동하며 대응하는 값들의 곱을 더해 특징을 계산한다.","table":null,"id":62},{"week":6,"page":"15–18","kind":"개념","prompt":"같은 Convolution 필터를 이미지 여러 위치에 적용하는 이유는?","choices":["같은 특징이 여러 위치에 나타나는 경우를 포착할 수 있어서","위치마다 다른 필터 값을 학습할 수 있어서","필터가 입력에서 임의의 정답을 만들어서","입력의 가로와 세로 길이가 항상 같아져서","모든 위치의 출력값을 동일하게 만들어서"],"explanation":"동일한 가중치를 여러 위치에서 사용하면 같은 국소 패턴을 이미지 여러 위치에서 탐지할 수 있다.","table":null,"id":63},{"week":6,"page":"20–24","kind":"개념","prompt":"긴 문장 처리 시 표준 RNN이 겪기 쉬운 문제는?","choices":["시퀀스 앞부분의 정보가 뒤로 갈수록 약해질 수 있다.","이전 시간 단계의 상태를 사용할 수 없다.","문장의 단어 순서를 항상 뒤집는다.","입력의 마지막 단어만 읽고 나머지를 건너뛴다.","입력 토큰 수에 관계없이 항상 같은 상태가 된다."],"explanation":"RNN은 이전 상태를 이어서 정보를 전달한다. 시퀀스가 길어지면 초반 정보가 끝까지 보존되기 어려울 수 있다.","table":null,"id":64},{"week":6,"page":"25–26","kind":"개념","prompt":"Self-Attention에서 현재 토큰의 Query와 각 토큰의 Key로 유사도를 구했다. Attention 가중합에 직접 들어가는 벡터는?","choices":["각 토큰의 Value","현재 토큰의 Query 하나","각 토큰의 정답 레이블","각 토큰의 Key만","각 토큰의 위치 번호"],"explanation":"Query와 Key의 관련도로 가중치를 정하고, 그 가중치로 각 토큰의 Value를 합친다.","table":null,"id":65},{"week":6,"page":"33–41","kind":"개념","prompt":"정답 레이블이 없는 일기 문장으로 자기지도학습을 하려 한다. 가장 적절한 학습 과제는?","choices":["한 단어를 가리고 원래 단어를 학습 목표로 삼는다.","사람이 문장마다 주제를 직접 표시해 분류한다.","문장마다 무작위 주제를 붙여 정답으로 삼는다.","문장에서 가장 긴 단어를 찾는 규칙만 실행한다.","학습 없이 테스트 문장만 출력한다."],"explanation":"원본 문장의 단어가 학습 목표가 되므로 사람이 주제나 정답을 따로 표시할 필요가 없다.","table":null,"id":66},{"week":6,"page":"43–47","kind":"개념","prompt":"대량의 레이블 없는 이미지로 사전학습한 Encoder를 소량의 레이블 있는 조류 사진에 맞추어 추가 학습했다. 두 번째 단계는?","choices":["Fine-tuning","Inference","Mini-Batch 구성","Zero-shot Classification","Convolution"],"explanation":"이미 학습된 파라미터를 시작점으로 조류 분류 작업에 맞게 추가 학습하는 과정이 Fine-tuning이다.","table":null,"id":67},{"week":6,"page":"46","kind":"개념","prompt":"사진 한 장을 서로 다르게 잘라 두 보기를 만들고, 다른 사진 한 장에서도 보기 하나를 만들었다. 대조학습의 목표는?","choices":["같은 사진에서 나온 두 보기의 표현을 가깝게 하는 것","같은 사진에서 나온 두 보기의 표현을 멀리하는 것","세 표현을 완전히 같은 벡터로 만드는 것","세 표현의 모든 성분을 0으로 만드는 것","표현의 크기만 같게 만드는 것"],"explanation":"같은 원본에서 나온 보기는 긍정 쌍으로 두고, 다른 원본과는 상대적으로 멀게 학습한다.","table":null,"id":68},{"week":9,"page":"17","kind":"개념","prompt":"앞뒤 문맥을 모두 이용해 문장 표현을 만들고 싶다. 강의의 구조 비교에서 이 특성을 가진 모델은?","choices":["양방향 Transformer Encoder","미래 토큰을 가리는 Decoder-only 모델","이미지에서 픽셀 하나만 읽는 필터","GAN의 Generator","확산 모델의 노이즈 스케줄러"],"explanation":"Encoder는 입력 시퀀스 양쪽의 문맥을 참고해 토큰 표현을 만들 수 있다.","table":null,"id":69},{"week":9,"page":"17, 20","kind":"개념","prompt":"자기회귀 Decoder가 현재까지 “내일 학교에”를 생성했다. 다음 토큰을 예측할 때 사용하는 것은?","choices":["지금까지 주어진 앞 토큰들","이 문장에 아직 생성되지 않은 뒤 토큰들","뒤 토큰의 정답만","다음 토큰의 정답 레이블만","각 단어의 등장 순서를 지운 정보"],"explanation":"자기회귀 생성에서는 이미 주어진 앞부분을 조건으로 다음 토큰을 예측한다.","table":null,"id":70},{"week":9,"page":"36–39","kind":"개념","prompt":"사진에 나온 물체의 색을 묻는 질문에 텍스트로 답하려 한다. 적절한 VLM의 입력 처리 방식은?","choices":["이미지 표현을 질문과 함께 언어 모델이 활용하게 한다.","질문만 처리하고 사진은 버린다.","사진의 공간 해상도만 높인다.","사진의 분류 레이블을 언제나 그대로 답으로 쓴다.","이미지를 처리하는 단계와 답변 생성 단계 사이의 정보를 차단한다."],"explanation":"사진에 관한 답을 내기 위해서는 이미지 특징을 질문과 함께 사용할 수 있어야 한다.","table":null,"id":71},{"week":9,"page":"38–40","kind":"개념","prompt":"CLIP 학습에 강아지 사진과 설명 “공을 쫓는 강아지”가 대응하는 쌍으로 들어갔다. 어떤 변화가 학습 목표에 부합하는가?","choices":["이 둘의 유사도가 관련 없는 조합보다 높아진다.","이 둘의 유사도가 관련 없는 조합보다 낮아진다.","모든 이미지–텍스트 쌍의 유사도가 동일해진다.","텍스트 표현의 차원이 사진의 픽셀 개수와 같아진다.","모든 텍스트가 동일한 표현을 갖게 된다."],"explanation":"CLIP은 올바르게 대응하는 이미지–텍스트 쌍의 표현을 가까이 두고 다른 쌍을 상대적으로 멀게 학습한다.","table":null,"id":72},{"week":9,"page":"39–41","kind":"개념","prompt":"새 데이터셋에서 CLIP으로 Zero-shot 이미지 분류를 하려 한다. 클래스 후보가 자전거와 자동차라면 어떤 절차가 적절한가?","choices":["각 클래스 설명과 이미지의 표현 유사도를 비교한다.","새 데이터셋에서 반드시 분류기를 처음부터 학습한다.","이미지에서 나온 픽셀의 평균이 높은 클래스를 고른다.","클래스 이름의 글자 수가 긴 쪽을 고른다.","이미지 표현 없이 설명 문장끼리만 비교한다."],"explanation":"클래스별 설명을 Text Encoder로, 사진을 Image Encoder로 표현한 뒤 가장 유사한 설명의 클래스를 선택한다.","table":null,"id":73},{"week":9,"page":"40–41","kind":"개념","prompt":"CLIP Zero-shot 분류에서 사진과 “새”, “고양이”, “말” 설명의 유사도가 각각 0.31, 0.54, 0.42라면 예측 클래스는?","choices":["고양이","새","말","새와 말 공동","유사도만으로 선택할 수 없다."],"explanation":"점수가 가장 큰 후보를 선택한다. 고양이 설명의 유사도 0.54가 가장 높다.","table":null,"id":74},{"week":10,"page":"7–13","kind":"개념","prompt":"모델이 훈련 예시의 특성을 따르는 새 악보를 만들도록 학습하려 한다. 이 모델이 가장 직접적으로 모사해야 하는 것은?","choices":["학습 악보의 확률분포","학습 악보 파일의 정렬 순서","악보마다 붙인 파일 이름","악보 전체의 평균값 한 개","악보마다 동일한 장르 레이블"],"explanation":"생성 모델은 학습 데이터의 분포를 근사하고, 그 분포에서 새 샘플을 생성한다.","table":null,"id":75},{"week":10,"page":"32","kind":"개념","prompt":"자기회귀 모델이 세 요소 x₁, x₂, x₃의 결합확률을 순서대로 분해한다. 올바른 식은?","choices":["P(x₁) P(x₂ ∣ x₁) P(x₃ ∣ x₁,x₂)","P(x₁) P(x₂) P(x₃)","P(x₁) + P(x₂ ∣ x₁) + P(x₃ ∣ x₁,x₂)","P(x₃ ∣ x₂) P(x₁ ∣ x₂)","P(x₃ ∣ x₁,x₂)만"],"explanation":"확률의 Chain Rule을 적용하면 각 요소의 확률을 앞에서 나온 요소들에 조건부로 구해 곱한다.","table":null,"id":76},{"week":10,"page":"33–35","kind":"개념","prompt":"GAN의 Discriminator를 학습시킬 때 역할을 알맞게 설명한 것은?","choices":["실제 샘플과 Generator가 만든 샘플을 구분한다.","무작위 노이즈로 새 샘플을 만든다.","실제 샘플에 단계적으로 노이즈를 추가한다.","각 클래스의 평균 이미지를 만든다.","Generator 대신 정답 레이블만 출력한다."],"explanation":"Discriminator는 두 출처에서 들어온 샘플의 진위를 판별한다. Generator는 판별기가 실제라고 판단할 만한 샘플을 만들도록 학습한다.","table":null,"id":77},{"week":10,"page":"34–35","kind":"개념","prompt":"기본 GAN에서 랜덤 벡터 z를 받아 생성 샘플 G(z)를 만드는 구성 요소는?","choices":["Generator","Discriminator","Text Encoder","레이블 생성기","손실값 기록기"],"explanation":"Generator는 잠재 입력 z를 데이터와 같은 형식의 샘플로 변환한다.","table":null,"id":78},{"week":10,"page":"36–37","kind":"개념","prompt":"학습을 끝낸 Diffusion Model이 새 이미지를 샘플링할 때 적절한 순서는?","choices":["무작위 노이즈에서 시작해 여러 단계에 걸쳐 노이즈를 줄인다.","기존 사진에서 시작해 노이즈를 추가하고 그대로 출력한다.","학습 이미지의 평균을 먼저 구하고 고정하여 출력한다.","처음부터 최종 이미지를 정답으로 준 뒤 그대로 복사한다.","Generator와 Discriminator를 테스트 때마다 번갈아 학습한다."],"explanation":"샘플링은 순방향의 반대로 진행된다. 노이즈를 단계적으로 제거하면서 새 이미지를 얻는다.","table":null,"id":79},{"week":10,"page":"36–37","kind":"개념","prompt":"Diffusion Model의 순방향 과정은 어떤 패턴을 따르는가?","choices":["데이터에 단계적으로 노이즈를 더한다.","랜덤 노이즈를 점차 제거한다.","다음 단어를 앞 토큰에 조건부로 고른다.","판별기의 점수로 실제 이미지를 검색한다.","모든 시점에 깨끗한 이미지를 그대로 둔다."],"explanation":"순방향은 깨끗한 샘플에 노이즈를 더하는 과정이고, 역방향은 생성에 쓰이는 제거 과정이다.","table":null,"id":80},{"week":10,"page":"41–43","kind":"개념","prompt":"텍스트 조건부 이미지 생성에서 “눈 오는 도시”를 “비 오는 도시”로 바꾸었다. 바뀐 프롬프트의 역할은?","choices":["생성 모형이 장면을 구성할 때 사용하는 조건을 바꾼다.","생성된 이미지의 정답 픽셀을 직접 지정한다.","확산 모델의 학습 이미지를 자동 교체한다.","Discriminator가 학습할 진짜 이미지를 고른다.","이미지 해상도를 직접 두 배로 만든다."],"explanation":"텍스트 조건은 생성 방향을 안내한다. 예를 들어 프롬프트의 날씨 표현은 생성될 장면에 영향을 줄 수 있다.","table":null,"id":81},{"week":10,"page":"42–44","kind":"개념","prompt":"멀티모달 Foundation Model에 대한 설명으로 가장 적절한 것은?","choices":["텍스트·이미지 등 여러 데이터 유형을 이용해 학습하고 여러 과제에 활용할 수 있다.","입력은 텍스트로 고정되고 출력은 반드시 클래스 번호이다.","이미지 검색만 가능하고 질문에 답하는 데에는 활용할 수 없다.","새 과제를 수행할 때마다 공통 표현을 폐기한다.","출력 유형마다 반드시 Transformer 전체를 따로 학습해야 한다."],"explanation":"공통 기반 모델을 여러 데이터 유형으로 학습하고 질의응답, 캡셔닝, 인식 등 다양한 작업에 적용할 수 있다.","table":null,"id":82},{"week":13,"page":"4–6","kind":"개념","prompt":"한 샘플의 정답 클래스가 점수 순위 5위에 있다. 이 샘플의 Top-1 및 Top-5 채점 결과는?","choices":["Top-1 오답, Top-5 정답","둘 다 정답","둘 다 오답","Top-1 정답, Top-5 오답","정답 여부는 두 지표 모두 판정할 수 없다."],"explanation":"정답 클래스가 1위에는 없고 5위 안에는 있으므로 Top-5 채점에서만 맞는다.","table":null,"id":83},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 이상 거래 탐지 결과에 대한 Accuracy는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["80.00%","87.50%","70.00%","77.78%","20.00%"],"explanation":"표에서 TP = 35, FP = 5, FN = 15, TN = 45이다. (TP + TN) ÷ 전체 = (35 + 45) ÷ 100 ≈ 80.00%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",35,5],["음성",15,45]],"id":84},{"week":13,"page":"4–6","kind":"개념","prompt":"동일한 순위로 채점한 Top-1 Accuracy와 Top-5 Accuracy가 같을 조건은?","choices":["정답 클래스의 순위가 2~5위인 샘플이 하나도 없다.","테스트한 모든 샘플의 정답 클래스가 5위이다.","모든 샘플에서 정답 클래스가 상위 5위에 없다면 항상 Top-1만 100%이다.","모든 클래스의 점수 합이 1이다.","정답 클래스가 2위인 샘플이 적어도 하나 있다."],"explanation":"Top-5에서 추가로 맞는 경우는 정답 순위가 2~5위인 샘플이다. 그런 샘플이 없으면 두 결과가 같다.","table":null,"id":85},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 불량 탐지 결과에 대한 Precision는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["60.00%","75.00%","82.00%","66.67%","40.00%"],"explanation":"표에서 TP = 18, FP = 12, FN = 6, TN = 64이다. TP ÷ (TP + FP) = 18 ÷ (18 + 12) ≈ 60.00%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",18,12],["음성",6,64]],"id":86},{"week":13,"page":"9–13","kind":"개념","prompt":"스팸 여부가 정답이다. 실제로 스팸이 아닌 메일을 모델이 스팸이라고 표시했다. 어느 항목에 포함하는가?","choices":["FP","TP","TN","FN","TP와 FN 모두"],"explanation":"스팸을 Positive로 두면 실제 Negative를 Positive로 예측한 경우가 False Positive이다.","table":null,"id":87},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 불량 탐지 결과에 대한 Accuracy는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["82.00%","60.00%","75.00%","66.67%","18.00%"],"explanation":"표에서 TP = 18, FP = 12, FN = 6, TN = 64이다. (TP + TN) ÷ 전체 = (18 + 64) ÷ 100 ≈ 82.00%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",18,12],["음성",6,64]],"id":88},{"week":13,"page":"9–13","kind":"개념","prompt":"화재 알림을 양성으로 정의한다. 실제로 화재가 났지만 센서가 경보를 울리지 않은 경우는?","choices":["FN","FP","TN","TP","TP와 FP 모두"],"explanation":"실제 양성을 음성으로 예측한 경우가 False Negative이다.","table":null,"id":89},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 이상 거래 탐지 결과에 대한 Recall는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["70.00%","87.50%","77.78%","80.00%","30.00%"],"explanation":"표에서 TP = 35, FP = 5, FN = 15, TN = 45이다. TP ÷ (TP + FN) = 35 ÷ (35 + 15) ≈ 70.00%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",35,5],["음성",15,45]],"id":90},{"week":13,"page":"13–16","kind":"개념","prompt":"양성인 일부 샘플의 예측만 음성에서 양성으로 고쳤다. TP, FP, FN 중 변화하는 것은?","choices":["TP가 증가하고 FN이 감소한다.","TP와 FP가 증가한다.","FN과 FP가 감소한다.","TP가 감소하고 FP가 증가한다.","FP만 감소한다."],"explanation":"수정한 샘플은 실제 양성이므로 FN에서 TP로 옮겨진다. 실제 음성 샘플과 관련된 FP는 그대로다.","table":null,"id":91},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 이미지에서 자전거 검출 결과에 대한 F1-Score는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["72.73%","80.00%","66.67%","73.33%","26.67%"],"explanation":"표에서 TP = 32, FP = 8, FN = 16, TN = 64이다. 2TP ÷ (2TP + FP + FN) = (2 × 32) ÷ (2 × 32 + 8 + 16) ≈ 72.73%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",32,8],["음성",16,64]],"id":92},{"week":13,"page":"15","kind":"개념","prompt":"추천한 상품 중 사용자가 관심 있는 상품의 비율을 보고 싶다. 어떤 지표를 사용해야 하는가?","choices":["Precision","Recall","Top-5 Accuracy","False Negative 수","전체 샘플의 Accuracy"],"explanation":"모델이 양성이라고 예측한 상품을 분모로 쓰므로 TP/(TP + FP), 즉 Precision이다.","table":null,"id":93},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 스팸 탐지 결과에 대한 F1-Score는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["71.79%","66.67%","77.78%","78.00%","72.22%"],"explanation":"표에서 TP = 28, FP = 14, FN = 8, TN = 50이다. 2TP ÷ (2TP + FP + FN) = (2 × 28) ÷ (2 × 28 + 14 + 8) ≈ 71.79%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",28,14],["음성",8,50]],"id":94},{"week":13,"page":"15–16","kind":"개념","prompt":"실제로 불량인 제품 전체 중 검사기가 잡아낸 비율은?","choices":["Recall","Precision","Accuracy","F1-Score","False Positive Rate"],"explanation":"실제 양성 전체 TP + FN 중에서 맞게 찾아낸 TP의 비율은 Recall이다.","table":null,"id":95},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 스팸 탐지 결과에 대한 Accuracy는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["78.00%","66.67%","77.78%","71.79%","22.00%"],"explanation":"표에서 TP = 28, FP = 14, FN = 8, TN = 50이다. (TP + TN) ÷ 전체 = (28 + 50) ÷ 100 ≈ 78.00%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",28,14],["음성",8,50]],"id":96},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 스팸 탐지 결과에 대한 Precision는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["66.67%","77.78%","78.00%","71.79%","33.33%"],"explanation":"표에서 TP = 28, FP = 14, FN = 8, TN = 50이다. TP ÷ (TP + FP) = 28 ÷ (28 + 14) ≈ 66.67%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",28,14],["음성",8,50]],"id":97},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 불량 탐지 결과에 대한 F1-Score는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["66.67%","60.00%","75.00%","82.00%","67.50%"],"explanation":"표에서 TP = 18, FP = 12, FN = 6, TN = 64이다. 2TP ÷ (2TP + FP + FN) = (2 × 18) ÷ (2 × 18 + 12 + 6) ≈ 66.67%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",18,12],["음성",6,64]],"id":98},{"week":13,"page":"4–6","kind":"계산","prompt":"동일한 순위로 평가한 테스트 샘플 160개 중 정답 클래스가 1위인 샘플은 104개, 2~5위인 샘플은 39개였다. Top-5 Accuracy는?","choices":["89.38%","65.00%","24.38%","35.00%","10.62%"],"explanation":"Top-5는 1위인 경우도 포함한다. (104 + 39) ÷ 160 = 89.38%이다.","table":null,"id":99},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 이미지에서 자전거 검출 결과에 대한 Precision는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["80.00%","66.67%","72.73%","20.00%","26.67%"],"explanation":"표에서 TP = 32, FP = 8, FN = 16, TN = 64이다. TP ÷ (TP + FP) = 32 ÷ (32 + 8) ≈ 80.00%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",32,8],["음성",16,64]],"id":100},{"week":13,"page":"13–17","kind":"계산","prompt":"1,000개 부품 중 불량은 30개이다. 전부 정상으로 예측할 때 Accuracy와 불량 Recall은?","choices":["Accuracy 97%, Recall 0%","Accuracy 97%, Recall 97%","Accuracy 100%, Recall 0%","Accuracy 3%, Recall 100%","Accuracy 0%, Recall 97%"],"explanation":"정상 970개를 맞춰 Accuracy는 97%이다. 불량 30개 중 하나도 못 찾으므로 Recall은 0%이다.","table":null,"id":101},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 스팸 탐지 결과에 대한 Recall는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["77.78%","66.67%","71.79%","78.00%","22.22%"],"explanation":"표에서 TP = 28, FP = 14, FN = 8, TN = 50이다. TP ÷ (TP + FN) = 28 ÷ (28 + 8) ≈ 77.78%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",28,14],["음성",8,50]],"id":102},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 이상 거래 탐지 결과에 대한 F1-Score는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["77.78%","87.50%","70.00%","80.00%","78.75%"],"explanation":"표에서 TP = 35, FP = 5, FN = 15, TN = 45이다. 2TP ÷ (2TP + FP + FN) = (2 × 35) ÷ (2 × 35 + 5 + 15) ≈ 77.78%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",35,5],["음성",15,45]],"id":103},{"week":13,"page":"4–6","kind":"계산","prompt":"동일한 순위로 평가한 테스트 샘플 250개 중 정답 클래스가 1위인 샘플은 185개, 2~5위인 샘플은 36개였다. Top-5 Accuracy는?","choices":["88.40%","74.00%","14.40%","26.00%","11.60%"],"explanation":"Top-5는 1위인 경우도 포함한다. (185 + 36) ÷ 250 = 88.40%이다.","table":null,"id":104},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 불량 탐지 결과에 대한 Recall는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["75.00%","60.00%","66.67%","82.00%","25.00%"],"explanation":"표에서 TP = 18, FP = 12, FN = 6, TN = 64이다. TP ÷ (TP + FN) = 18 ÷ (18 + 6) ≈ 75.00%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",18,12],["음성",6,64]],"id":105},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 이미지에서 자전거 검출 결과에 대한 Recall는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["66.67%","80.00%","72.73%","33.33%","26.67%"],"explanation":"표에서 TP = 32, FP = 8, FN = 16, TN = 64이다. TP ÷ (TP + FN) = 32 ÷ (32 + 16) ≈ 66.67%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",32,8],["음성",16,64]],"id":106},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 이미지에서 자전거 검출 결과에 대한 Accuracy는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["80.00%","66.67%","72.73%","20.00%","26.67%"],"explanation":"표에서 TP = 32, FP = 8, FN = 16, TN = 64이다. (TP + TN) ÷ 전체 = (32 + 64) ÷ 120 ≈ 80.00%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",32,8],["음성",16,64]],"id":107},{"week":13,"page":"13–17","kind":"계산","prompt":"다음 이상 거래 탐지 결과에 대한 Precision는? 백분율은 소수점 둘째 자리까지 표시한다.","choices":["87.50%","70.00%","80.00%","77.78%","12.50%"],"explanation":"표에서 TP = 35, FP = 5, FN = 15, TN = 45이다. TP ÷ (TP + FP) = 35 ÷ (35 + 5) ≈ 87.50%이다.","table":[["모델 예측","실제 양성","실제 음성"],["양성",35,5],["음성",15,45]],"id":108},{"week":13,"page":"4–6","kind":"계산","prompt":"동일한 순위로 평가한 테스트 샘플 80개 중 정답 클래스가 1위인 샘플은 49개, 2~5위인 샘플은 19개였다. Top-5 Accuracy는?","choices":["85.00%","61.25%","23.75%","38.75%","15.00%"],"explanation":"Top-5는 1위인 경우도 포함한다. (49 + 19) ÷ 80 = 85.00%이다.","table":null,"id":109},{"week":13,"page":"4–6","kind":"계산","prompt":"동일한 순위로 평가한 테스트 샘플 200개 중 정답 클래스가 1위인 샘플은 138개, 2~5위인 샘플은 47개였다. Top-5 Accuracy는?","choices":["92.50%","69.00%","23.50%","31.00%","7.50%"],"explanation":"Top-5는 1위인 경우도 포함한다. (138 + 47) ÷ 200 = 92.50%이다.","table":null,"id":110}]</script>
+<script>
+'use strict';
+
+const bank = JSON.parse(document.getElementById('question-bank').textContent);
+const units = [
+  [1,'AI와 머신러닝','없음'],
+  [2,'MLP 기본 연산','없음'],
+  [3,'MLP 구조와 손실함수','없음'],
+  [4,'SGD와 학습 데이터','p.10–35, 실습'],
+  [6,'Encoder와 Transformer','없음'],
+  [9,'LLM·VLM과 CLIP','p.18, 19, 21–35, 42–70'],
+  [10,'생성 모델','p.14–27, 38–40, 실습'],
+  [13,'AI 평가 지표','p.18–41'],
+];
+const byId = new Map(bank.map(q => [q.id,q]));
+const titles = new Map(units.map(([week,title]) => [week,title]));
+const $ = id => document.getElementById(id);
+const storageKey = 'data-science-ai-quiz-v1';
+const letters = 'ABCDE';
+const correct = 0;
+let week = 0;
+let kind = 'all';
+let mode = 'all';
+let index = 0;
+let picked = null;
+let redo = false;
+let deck = [];
+let answers = loadAnswers();
+
+// The answer index is tied to the original choice rather than its display order.
+const optionOrders = new Map(bank.map(q => [q.id, shuffled([0,1,2,3,4])]));
+
+function make(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+function button(label, onClick, className = 'control') {
+  const node = make('button',className,label);
+  node.type = 'button';
+  node.addEventListener('click',onClick);
+  return node;
+}
+
+function shuffled(values) {
+  const result = values.slice();
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i],result[j]] = [result[j],result[i]];
+  }
+  return result;
+}
+
+function loadAnswers() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    return Object.fromEntries(bank.filter(q => Number.isInteger(stored[q.id]) && stored[q.id] >= 0 && stored[q.id] < 5)
+      .map(q => [q.id,stored[q.id]]));
+  } catch {
+    return {};
+  }
+}
+
+function saveAnswers() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(answers));
+  } catch {
+    // Keep the session usable in browsers that block file-origin storage.
+  }
+}
+
+function setDeck({random = false, focus = false} = {}) {
+  const selected = bank.filter(q =>
+    (!week || q.week === week) &&
+    (kind === 'all' || q.kind === kind) &&
+    (mode === 'all' || (answers[q.id] !== undefined && answers[q.id] !== correct))
+  ).map(q => q.id);
+  deck = random ? shuffled(selected) : selected;
+  if (random) deck.forEach(id => optionOrders.set(id,shuffled(optionOrders.get(id))));
+  index = 0;
+  picked = null;
+  redo = false;
+  render(focus);
+}
+
+function go(next, focus = true) {
+  if (next < 0 || next >= deck.length) return;
+  index = next;
+  picked = null;
+  redo = false;
+  render(focus);
+}
+
+function updateSummary() {
+  const marks = Object.values(answers);
+  const right = marks.filter(value => value === correct).length;
+  $('progress-count').textContent = marks.length + ' / ' + bank.length;
+  $('progress-fill').style.width = (100 * marks.length / bank.length) + '%';
+  $('progress-fill').parentElement.setAttribute('aria-valuemax',bank.length);
+  $('progress-fill').parentElement.setAttribute('aria-valuenow',marks.length);
+  $('stat-correct').textContent = right;
+  $('stat-wrong').textContent = marks.length - right;
+  $('stat-rate').textContent = marks.length ? Math.round(100 * right / marks.length) + '%' : '–';
+  $('all-mode').setAttribute('aria-pressed',mode === 'all');
+  $('wrong-mode').setAttribute('aria-pressed',mode === 'wrong');
+  $('mobile-week').value = String(week);
+  $('kind').value = kind;
+  $('shuffle').disabled = !deck.length;
+  document.querySelectorAll('.topic').forEach(node => {
+    node.setAttribute('aria-pressed',Number(node.dataset.week) === week);
+  });
+}
+
+function renderMap() {
+  $('map').hidden = !deck.length;
+  $('map-title').textContent = '문제 번호로 이동 · ' + deck.length + '문항';
+  $('number-grid').replaceChildren(...deck.map((id,i) => {
+    const mark = answers[id];
+    const state = mark === undefined ? '' : mark === correct ? ' correct' : ' wrong';
+    const jump = button(String(i + 1),() => go(i),'number' + state);
+    jump.setAttribute('aria-label',(i + 1) + '번 문제, ' + (state === ' correct' ? '정답' : state ? '오답' : '미응답'));
+    if (i === index) jump.setAttribute('aria-current','step');
+    return jump;
+  }));
+}
+
+function dataTable(rows) {
+  const scroll = make('div','data-wrap');
+  const table = make('table','data');
+  const head = table.createTHead();
+  const body = table.createTBody();
+  rows.forEach((row,i) => {
+    const tr = (i ? body : head).insertRow();
+    row.forEach((cell,j) => {
+      const header = i === 0 || j === 0;
+      const node = make(header ? 'th' : 'td',null,cell);
+      if (header) node.scope = i === 0 ? 'col' : 'row';
+      tr.append(node);
+    });
+  });
+  scroll.append(table);
+  return scroll;
+}
+
+function score(q) {
+  if (picked === null) return;
+  answers[q.id] = picked;
+  saveAnswers();
+  redo = false;
+  $('announcement').textContent = picked === correct ? '정답입니다. 해설이 표시되었습니다.' : '오답입니다. 정답과 해설이 표시되었습니다.';
+  render();
+  $('feedback').focus();
+}
+
+function render(focus = false) {
+  updateSummary();
+  renderMap();
+  const card = $('card');
+  card.replaceChildren();
+  const q = byId.get(deck[index]);
+  if (!q) {
+    const heading = make('h2','empty',mode === 'wrong' ? '이 조건에 해당하는 오답이 없습니다' : '이 조건에 해당하는 문제가 없습니다');
+    heading.id = 'question-title';
+    heading.tabIndex = -1;
+    const hint = make('p','empty-hint',mode === 'wrong' ? '다른 단원이나 유형을 선택하거나 문제 풀이로 돌아갈 수 있습니다.' : '다른 유형을 선택하면 문제를 계속 풀 수 있습니다.');
+    const all = button('전체 문제 보기',() => {
+      week = 0;
+      kind = 'all';
+      mode = 'all';
+      setDeck({focus:true});
+    });
+    card.append(heading,hint,all);
+    if (focus) heading.focus();
+    return;
+  }
+
+  const graded = !redo && answers[q.id] !== undefined;
+  const saved = answers[q.id];
+  const activeChoice = graded ? saved : picked;
+  const meta = make('div','question-meta');
+  meta.append(make('span','position',`${index + 1} / ${deck.length}`),
+    make('span','meta-chip',`${q.week}주차 · ${titles.get(q.week)}`),
+    make('span','meta-chip',q.kind));
+  const heading = make('h2','question',q.prompt);
+  heading.id = 'question-title';
+  heading.tabIndex = -1;
+  card.append(meta,heading);
+  if (q.table) card.append(dataTable(q.table));
+
+  const options = make('div','choices');
+  options.setAttribute('role','group');
+  options.setAttribute('aria-label','보기');
+  optionOrders.get(q.id).forEach((choice,i) => {
+    const option = button('',() => {
+      picked = choice;
+      options.querySelectorAll('button').forEach(node => node.setAttribute('aria-pressed',node === option));
+      $('grade').disabled = false;
+    },'option');
+    option.setAttribute('aria-pressed',choice === activeChoice);
+    option.append(make('span','optionb',letters[i]),make('span',null,q.choices[choice]));
+    if (graded) {
+      option.disabled = true;
+      if (choice === correct) {
+        option.classList.add('correct');
+        option.append(make('span','flag','정답'));
+      } else if (choice === saved) {
+        option.classList.add('wrong');
+        option.append(make('span','flag','내 답'));
+      }
+    }
+    options.append(option);
+  });
+  card.append(options);
+
+  if (graded) {
+    const isRight = saved === correct;
+    const feedback = make('section','feedback ' + (isRight ? 'pass' : 'fail'));
+    feedback.id = 'feedback';
+    feedback.tabIndex = -1;
+    feedback.setAttribute('aria-label','채점 결과와 해설');
+    feedback.append(make('strong',null,isRight ? '정답입니다' : '틀렸습니다'),
+      make('p',null,q.explanation),
+      make('small',null,`근거 · Lec${String(q.week).padStart(2, '0')} p.${q.page}`));
+    card.append(feedback);
+  }
+
+  const actions = make('div','actions');
+  const previous = button('이전 문제',() => go(index - 1));
+  previous.disabled = index === 0;
+  const next = button('다음 문제',() => go(index + 1));
+  next.disabled = index === deck.length - 1;
+  const rightSide = make('div');
+  if (!graded) {
+    const grade = button('정답 확인',() => score(q),'control primary');
+    grade.id = 'grade';
+    grade.disabled = picked === null;
+    rightSide.append(grade);
+  } else {
+    rightSide.append(button('다시 풀기',() => {
+      redo = true;
+      picked = null;
+      render(true);
+    }));
+    if (next.disabled && mode === 'all' && Object.values(answers).some(value => value !== correct)) {
+      rightSide.append(button('오답 복습',() => chooseMode('wrong'),'control primary'));
+    }
+  }
+  rightSide.append(next);
+  actions.append(previous,rightSide);
+  card.append(actions);
+  if (focus) heading.focus();
+}
+
+function chooseMode(value) {
+  if (mode !== value) {
+    mode = value;
+    setDeck();
+  }
+}
+
+function chooseWeek(value) {
+  week = value;
+  setDeck();
+}
+
+for (const [value,title] of [[0,'전체 문제'], ...units]) {
+  const count = value ? bank.filter(q => q.week === value).length : bank.length;
+  const nav = button('',() => chooseWeek(value),'topic');
+  nav.dataset.week = value;
+  const name = make('span');
+  if (value) name.append(make('span','week',String(value).padStart(2,'0') + '주'));
+  name.append(title);
+  nav.append(name,make('small',null,count));
+  $('topics').append(nav);
+  const option = make('option',null,value ? value + '주차 · ' + title : '전체 단원');
+  option.value = value;
+  $('mobile-week').append(option);
+}
+
+for (const [number,title,excluded] of units) {
+  const row = make('tr');
+  const label = make('th',null,number + '주차');
+  label.scope = 'row';
+  row.append(label,make('td',null,title),make('td',null,excluded));
+  $('scope-rows').append(row);
+}
+
+$('mobile-week').addEventListener('change',event => chooseWeek(Number(event.target.value)));
+$('all-mode').addEventListener('click',() => chooseMode('all'));
+$('wrong-mode').addEventListener('click',() => chooseMode('wrong'));
+$('kind').addEventListener('change',event => {
+  kind = event.target.value;
+  setDeck();
+});
+$('shuffle').addEventListener('click',() => {
+  setDeck({random:true,focus:true});
+  $('announcement').textContent = '문제와 보기 순서를 섞었습니다.';
+});
+$('scope-button').addEventListener('click',() => $('scope').showModal());
+
+setDeck();
+</script>
+</body>
+</html>
